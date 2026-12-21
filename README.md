@@ -56,3 +56,11 @@ A local demonstration used spaCy 3.8.2 with en_core_web_sm 3.8.0. These are obse
 - [spaCy processing pipelines](https://spacy.io/usage/processing-pipelines)
 - [spaCy linguistic features](https://spacy.io/usage/linguistic-features)
 - [Explosion's trainable relation extraction tutorial](https://explosion.ai/blog/relation-extraction)
+
+### Voice experiment · 21 December 2026
+
+- The goal is a consistent relation regardless of word order. The graph can omit the grammatical tree. Source offsets can still support word highlighting.
+- A console experiment used the pretrained parser and handwritten rules, with no additional training. Two active and two passive versions produced the same actor, predicate, target and recipient. This is a demonstration on selected sentences.
+- In “The council was sent the bill by the mayor,” the council receives the bill. When a direct object remains, blindly swapping the subject and object can reverse the wrong roles.
+- The parser marked *by* as an agent in both “by the mayor” and “by mail.” A small delivery-method list caught *mail* but missed *courier*. Missing actors stay unknown. Negation stays attached to the event.
+- Next decision for the rules baseline: when a by-phrase is ambiguous, keep a possible actor for review or display it as the sender immediately? The proposed default is to keep uncertainty visible.
